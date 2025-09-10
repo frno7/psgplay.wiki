@@ -28,9 +28,9 @@
 ;----------------------------------------------------------------------------------------------------------------------------------------------------------------
 ; TAG		Description			Example					Termination
 ;----------------------------------------------------------------------------------------------------------------------------------------------------------------
-; TITL		Title of Song		dc.b 'TITL','Led Storm',0				0 (Null)
-; COMM		Composer Name	 	dc.b 'COMM','Tim Follin',0				0 (Null)
-; RIPP		Ripper Name		dc.b 'RIPP','Mr Hacker',0				0 (Null)
+; TITL		Title of Song		dc.b 'TITL','Led Storm',0			0 (Null)
+; COMM		Composer Name	 	dc.b 'COMM','Tim Follin',0			0 (Null)
+; RIPP		Ripper Name		dc.b 'RIPP','Mr Hacker',0			0 (Null)
 ; CONV		Converter Name	 	dc.b 'CONV','Who Knows',0			0 (Null)
 ; ##??		Sub Tunes		dc.b '##04'					None
 ; TA???	 	Timer A		 	dc.b 'TA50',0					0 (Null)
@@ -39,16 +39,16 @@
 ; TD???	 	Timer D		 	dc.b 'TD100',0					0 (Null)
 ; !V??		VBL			dc.b '!V50',0					0 (Null)
 ; YEAR		Year of release	 	dc.b ‘YEAR’,'1996',0				0 (Null)
-; #!??		Default Sub tune		dc.b '#!02'					None
-; #!SN		Sub tune names	 	dc.b ’#!SN’                                                                     None, Even boundary
-;                                                                       dc.w x1,x2,x3,x4					SNDHv3 Updated
+; #!??		Default Sub tune	dc.b '#!02'					None
+; #!SN		Sub tune names	 	dc.b ’#!SN’					None, Even boundary
+;					dc.w x1,x2,x3,x4						SNDHv3 Updated
 ;					dc.b "Subtune Name 1",0	   			0 (Null) 	SNDHv21
 ;					dc.b "Subtune Name 2",0	   			0 (Null) 	SNDHv21
 ;					dc.b "Subtune Name 3",0	  			0 (Null) 	SNDHv21
 ;					dc.b "Subtune Name 4",0	   			0 (Null)	SNDHv21
-; TIME	(sub) tune time			dc.b 'TIME'			   		None	SNDHv2
-;             (in seconds)                                      dc.w x1,x2,x3,x4	   
-; FLAG                                                            dc.b 'FLAG','~', as below                                                SNDHv3
+; FRMS	(sub) tune			dc.b 'FRMS'			   		None		SNDHv3
+;	(in frames)			dc.l x1,x2,x3,x4	   
+; FLAG					dc.b 'FLAG','~', as below					SNDHv3
 ;							,"a",0				Timer A
 ;							,"b",0				Timer B
 ;							,"c",0				Timer C
@@ -79,7 +79,7 @@
 ;							,"C",0				68020
 ;							,"F",0				Filters
 ;							,"S",0				Stereo
-; HDNS	End of Header                              dc.b 'HDNS'					None  Even boundary
+; HDNS	End of Header					dc.b 'HDNS'			None  Even boundary
 ;---------------------------------------------------------------------------
 ;Calling method and speed
 ;---------------------------------------------------------------------------
@@ -138,11 +138,13 @@
 
 
 ;---------------------------------------------------------------------------
-; TIME Tag
+; FRMS Tag
 ;---------------------------------------------------------------------------
-; The TIME tag is followed by 'x' short words ('x' being the number of
-; tunes). Each word contains the length of each sub tune in seconds. If the
-; word is null then it is assumed that the tune endlessly loops.
+; The FRMS tag is followed by 'x' long words ('x' being the number of
+; tunes). Each long word contains the number of frames of each sub tune.
+; For example, a 1 minute song played at 50hz would equal 3000 frames.
+; (60 seconds x 50). If the long word is null then it is assumed that the 
+; tune endlessly loops. The FRMS tag has replaced TIME (SNDH v2 and earlier)
 ;---------------------------------------------------------------------------
 
 
@@ -174,27 +176,27 @@
 ;      dc.b   'TC200',0
 ;      dc.b   '#!01'
 ;      even
-;      dc.b   '#!SN'                                  ; Subtune names
-; .tagbase     dc.w   .t1-.tagbase          ; Initial offset
-;                    dc.w   .t2-.t1
-;                    dc.w   .t3-.t2
-;                    dc.w   .t4-.t3
-;                    dc.w   .t5-.t4
-;                    dc.w   .t6-.t5
+;      dc.b	'#!SN'			; Subtune names
+; .tagbase	dc.w   .t1-.tagbase	; Initial offset
+;	dc.w	.t2-.t1
+;	dc.w	.t3-.t2
+;	dc.w	.t4-.t3
+;	dc.w	.t5-.t4
+;	dc.w	.t6-.t5
 ;
-;.t1   dc.b   'What a Bummer',0
-;.t2   dc.b   'Paninaro',0
-;.t3   dc.b   'Fade to a Pinkish Red',0
-;.t4   dc.b   'Revenge of the Mutant Wafer Biscuits',0
-;.t5   dc.b   'Mind Bomb (Theme)',0
-;.t6   dc.b   'In The Night',0
+;.t1	dc.b	'What a Bummer',0
+;.t2	dc.b	'Paninaro',0
+;.t3	dc.b	'Fade to a Pinkish Red',0
+;.t4	dc.b	'Revenge of the Mutant Wafer Biscuits',0
+;.t5	dc.b	'Mind Bomb (Theme)',0
+;.t6	dc.b	'In The Night',0
 ;
-;      even
-;  dc.b  'YEAR','1990'
-;  dc.b  'TIME'
-;  dc.w  $e1,$60,$78,$11c,$40,$5f
-;  even
-;  dc.b  'HDNS'
+;	even
+;	dc.b  'YEAR','1990'
+;	dc.b  'FRMS'
+;	dc.l  3000,4760,5420,2900,3224,7208
+;	even
+;	dc.b  'HDNS'
 ;
 ;
 ;
