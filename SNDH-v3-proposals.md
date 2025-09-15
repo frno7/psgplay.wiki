@@ -14,15 +14,15 @@
 ; - If the character terminating the label is NUL, the extension tag consists
 ;   of the label only, and nothing more.
 ; - If the character terminating the label is '=', the label is followed by
-;   by text, which is terminated by NUL.
+;   text, which is terminated by NUL.
 ; - If the character terminating the label is '$', the label is followed by
-;   some nontext (binary) data, which is terminated by NUL. This data is
+;   nontext (binary) data, which is terminated by NUL. This data is
 ;   always quoted so that a NUL byte becomes '\' and '0' (0x5c and 0x30),
 ;   and '\' becomes '\' and '\' (0x5c and 0x5c).
 ;
 ; SNDH implementations are recommended to ignore, or otherwise not complain
-; about 'X' tags they do not recognise, unless the purpose is to manipulate
-; such unknown tags.
+; about extension tags they do not recognise, unless the purpose is to
+; manipulate such unknown tags.
 ;
 ; Examples of extension tags:
 ;
