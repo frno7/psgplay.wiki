@@ -22,7 +22,8 @@
 ;
 ; SNDH implementations are recommended to ignore, or otherwise not complain
 ; about extension tags they do not recognise, unless the purpose is to
-; manipulate such unknown tags.
+; manipulate such unknown tags. It may be helpful to display unknown text
+; tags, but that is entirely optional.
 ;
 ; Examples of extension tags:
 ;
