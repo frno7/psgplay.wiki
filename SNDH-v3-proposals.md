@@ -9,7 +9,7 @@
 ; Extension tags always begin with a label after 'X', consisting of at least
 ; one upper case character ('A'..'Z'), number character ('0'..'9') or the
 ; underscore character ('_'), in any combination and length. Any other
-; character terminates the label part of an extension tag:
+; character terminates the label part of the extension tag:
 ; 
 ; - If the character terminating the label is NUL, the extension tag consists
 ;   of the label only, and nothing more.
